@@ -56,7 +56,7 @@ jobs:
           $delimiter = "NOTES_$([guid]::NewGuid().ToString('N'))"
           "notes<<$delimiter`n$notes`n`n---`n$footer`n$delimiter" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -68,7 +68,7 @@ jobs:
 
       # A tag's cache can't be read by the next tag: only manual runs on main
       # save one (over 1 GB each), and tags start from it.
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
@@ -80,7 +80,7 @@ jobs:
       # in its pull request and again after the merge (ci.yml). Testing would
       # compile everything a second time, in debug.
       - name: Build, and draft the release on a tag
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Signs the installer for the updater (see CLAUDE.md, "Versões e atualizações").
